@@ -1,0 +1,9 @@
+name: sewing-patterns
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - svgwrite
+  - shapely
+prefix: ...../anaconda3/envs/sewing

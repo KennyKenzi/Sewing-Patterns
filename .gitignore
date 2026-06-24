@@ -1,0 +1,11 @@
+#measurements folder
+measurements/
+
+#pattern blocks
+output/
+
+#normal ignore files
+**/.DS_Store
+*.pyc
+__pycache__/
+
