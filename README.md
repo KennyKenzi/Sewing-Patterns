@@ -7,19 +7,19 @@ The goal of the project is to automate traditional flat-pattern drafting techniq
 <p align="center">
   <img src="screenshots/back_pattern.png"
        alt="Back_Bodice_Pattern"
-       width="800">
+       width="500">
 </p>
 
 
 
 
 Currently supported:
-- Basic bodice block generation
-- Front bodice drafting
+
 - Back bodice drafting
 
 
 Planned features:
+- Front bodice drafting
 - Dart construction and manipulation
 - Seam allowance generation
 - SVG export
