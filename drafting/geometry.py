@@ -3,7 +3,7 @@ import math
 
 #square out from a line defined by two points, given a distance to square out.
 #Direction is determine based on point 1 being top and point 2 being bottom we are squaring left/right from.
-def square_out_from_line(dwg, point1, point2, distance, direction='right'):
+def square_out_from_line(point1, point2, distance, direction='right'):
     """Squares out from a line defined by two points, given a distance to square out."""
     # Calculate the direction vector of the line
     dx = point2[0] - point1[0]
@@ -31,7 +31,7 @@ def square_out_from_line(dwg, point1, point2, distance, direction='right'):
     return (new_x, new_y)
 
 
-def hypotenuse_point_on_line(dwg, point1, point2, point3, distance):
+def hypotenuse_point_on_line(point1, point2, point3, distance):
     """Given right angle formed by point 1,2,3 and a hyp of given length starting at point 1, find the point on the line defined by point 2 and 3 that is the given distance from point 1."""
     # Calculate th length of the line from point 1 to point 2
     dx_12 = point2[0] - point1[0]
@@ -53,7 +53,7 @@ def hypotenuse_point_on_line(dwg, point1, point2, point3, distance):
     new_y = point2[1] + unit_dy_23 * length_13
     return (new_x, new_y)
 
-def extend_line(dwg, point1, point2, distance, ext=False):
+def extend_line(point1, point2, distance, ext=False):
     """Find point along the line defined by point 1 and point 2 that is the given distance from point 1(towards point 2) or point 2(if ext=True)."""
     # Calculate the direction vector from point 1 to point 2
     dx = point2[0] - point1[0]
@@ -71,7 +71,7 @@ def extend_line(dwg, point1, point2, distance, ext=False):
         new_y = point1[1] + unit_dy * distance
     return (new_x, new_y)
 
-def intersect_lines(dwg, line1_point1, line1_point2, line2_point1, line2_point2):
+def intersect_lines(line1_point1, line1_point2, line2_point1, line2_point2):
     """Find the intersection point of two lines defined by two points each."""
     # Line 1 represented as a1x + b1y = c1
     a1 = line1_point2[1] - line1_point1[1]
@@ -92,7 +92,7 @@ def intersect_lines(dwg, line1_point1, line1_point2, line2_point1, line2_point2)
         y = (a1 * c2 - a2 * c1) / determinant
         return (x, y)
 
-def point_on_line(dwg, point1, point2, div):
+def point_on_line(point1, point2, div):
     """Find a point on the line defined by point 1 and point 2 divided by the given value. For example, if div is 2, it will find the midpoint."""
     dx = point2[0] - point1[0]
     dy = point2[1] - point1[1]
@@ -114,18 +114,18 @@ def vertically_lowest_point(point1, point2):
     """Return the point with the largest y value (lowest point) between two points."""
     return point1 if point1[1] > point2[1] else point2
 
-def rotated_dart_intersection(dwg, dart_origin, left_dart_point_1, left_dart_point_2, right_dart_point):
+def rotated_dart_intersection(dart_origin, rotating_dart_point_1, rotating_dart_point_2, other_dart_point):
     """ rotate the dart defined by the dart origin and the two left dart points to find the intersection point with the midline(O-midpoint). This is used to find the intersection point of a rotated dart with a line defined by two points."""
     # Calculate the midpoint of the left dart points
-    mid_dart = point_on_line(dwg, left_dart_point_1, right_dart_point, 2)
+    mid_dart = point_on_line(rotating_dart_point_1, other_dart_point, 2)
     # Find angle of rotation based on the dart origin with left dart point 1 and right dart point
-    angle = math.atan2(right_dart_point[1] - dart_origin[1], right_dart_point[0] - dart_origin[0]) - math.atan2(left_dart_point_1[1] - dart_origin[1], left_dart_point_1[0] - dart_origin[0])
+    angle = math.atan2(other_dart_point[1] - dart_origin[1], other_dart_point[0] - dart_origin[0]) - math.atan2(rotating_dart_point_1[1] - dart_origin[1], rotating_dart_point_1[0] - dart_origin[0])
     #rotate line left_dart_point_1 to left_dart_point_2 around dart_origin by angle
-    rotated_left_dart_point_1 = (dart_origin[0] + (left_dart_point_1[0] - dart_origin[0]) * math.cos(angle) - (left_dart_point_1[1] - dart_origin[1]) * math.sin(angle), dart_origin[1] + (left_dart_point_1[0] - dart_origin[0]) * math.sin(angle) + (left_dart_point_1[1] - dart_origin[1]) * math.cos(angle))
-    rotated_left_dart_point_2 = (dart_origin[0] + (left_dart_point_2[0] - dart_origin[0]) * math.cos(angle) - (left_dart_point_2[1] - dart_origin[1]) * math.sin(angle), dart_origin[1] + (left_dart_point_2[0] - dart_origin[0]) * math.sin(angle) + (left_dart_point_2[1] - dart_origin[1]) * math.cos(angle))
+    rotated_left_dart_point_1 = (dart_origin[0] + (rotating_dart_point_1[0] - dart_origin[0]) * math.cos(angle) - (rotating_dart_point_1[1] - dart_origin[1]) * math.sin(angle), dart_origin[1] + (rotating_dart_point_1[0] - dart_origin[0]) * math.sin(angle) + (rotating_dart_point_1[1] - dart_origin[1]) * math.cos(angle))
+    rotated_left_dart_point_2 = (dart_origin[0] + (rotating_dart_point_2[0] - dart_origin[0]) * math.cos(angle) - (rotating_dart_point_2[1] - dart_origin[1]) * math.sin(angle), dart_origin[1] + (rotating_dart_point_2[0] - dart_origin[0]) * math.sin(angle) + (rotating_dart_point_2[1] - dart_origin[1]) * math.cos(angle))
     
     # Find the intersection point of the rotated left dart line with the line defined by dart_origin and mid_point
-    intersection_point = intersect_lines(dwg, dart_origin, mid_dart, rotated_left_dart_point_1, rotated_left_dart_point_2)
+    intersection_point = intersect_lines(dart_origin, mid_dart, rotated_left_dart_point_1, rotated_left_dart_point_2)
     return intersection_point
 
 def line_parallel(line1_point1, line1_point2, line2_point1):

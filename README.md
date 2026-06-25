@@ -4,6 +4,13 @@ A Python-based pattern drafting system that generates custom sewing patterns fro
 
 The goal of the project is to automate traditional flat-pattern drafting techniques and produce production-ready pattern pieces in SVG format.
 
+
+
+<p align="center">
+  <img src="screenshots/full_bodice_pattern_2.png"
+       alt="Back_Bodice_Pattern"
+       width="1800">
+</p>
 <p align="center">
   <img src="screenshots/back_pattern.png"
        alt="Back_Bodice_Pattern"
@@ -16,10 +23,9 @@ The goal of the project is to automate traditional flat-pattern drafting techniq
 Currently supported:
 
 - Back bodice drafting
-
+- Front bodice drafting
 
 Planned features:
-- Front bodice drafting
 - Dart construction and manipulation
 - Seam allowance generation
 - SVG export

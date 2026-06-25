@@ -14,7 +14,7 @@ from patterns.bodice.full import generate_full_bodice
 def main():
 
     name = form_name
-    pattern_type = 'back_bodice'  # can be 'front_bodice', back_skirt', 'front_skirt', etc. depending on the pattern being generated
+    pattern_type = 'full_bodice'  # can be 'front_bodice', 'back_bodice', 'front_skirt', 'back_skirt', etc. depending on the pattern being generated
     rotate_waist_dart = 'side'  # can be 'side', 'shoulder', or 'none' depending on where you want to rotate the waist dart
     top_length = 'waist' #can be abdomen, hip, or waist depending on how long you want the pattern to be
     princess_seam = False #set to True if you want a princess seam, False for a straight seam
@@ -33,9 +33,9 @@ def main():
     if pattern_type == 'back_bodice':
         generate_back_bodice(dwg, form_name,back_measurements, both_measurements, DEFAULT_POINTS, eases, rotate_waist_dart, top_length, princess_seam)
     elif pattern_type == 'front_bodice':
-        pass
+        generate_front_bodice(dwg, form_name, front_measurements, both_measurements, DEFAULT_POINTS, eases, rotate_waist_dart, top_length, princess_seam)
     elif pattern_type == 'full_bodice':
-        pass
+        generate_full_bodice(dwg, form_name, back_measurements, front_measurements, both_measurements, DEFAULT_POINTS, eases, rotate_waist_dart, top_length, princess_seam)
     # You would continue this for the other pattern types (skirt, sleeves, etc.) as needed
     else:
         print(f"Pattern type '{pattern_type}' not recognized. Please choose a valid pattern type.")
